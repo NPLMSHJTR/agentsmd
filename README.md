@@ -1,5 +1,7 @@
 # agentsmd
 
+[English](README.md) | [简体中文](README.zh-CN.md)
+
 **Generate `AGENTS.md` from what your repository actually does — then keep it true.**
 
 [![CI](https://github.com/NPLMSHJTR/agentsmd/actions/workflows/ci.yml/badge.svg)](https://github.com/NPLMSHJTR/agentsmd/actions/workflows/ci.yml)
@@ -32,6 +34,30 @@ E AGENTS.md — 2 error, 1 warning
          A wrong package manager produces a lockfile in the wrong format.
     warn  AG007 the repository has a test command but the file never mentions tests
          Add `pnpm test`.
+```
+
+## Workflow
+
+```mermaid
+flowchart LR
+    A["1. Detect Repo<br/>(agentsmd detect .)"] --> B["2. Generate Draft<br/>(agentsmd generate .)"]
+    B --> C["3. Add Team Conventions<br/>(Edit Last Section)"]
+    C --> D["4. Verify in Local / CI<br/>(agentsmd verify . --strict)"]
+    D -->|Pass: exit 0| E["AGENTS.md Stays True"]
+    D -->|AG001..AG007 Finding: exit 1| C
+```
+
+**End-to-end workflow example:**
+
+```bash
+# Step 1: Inspect what build/test commands exist on disk
+agentsmd detect .
+
+# Step 2: Generate an initial AGENTS.md backed by real repo files
+agentsmd generate .
+
+# Step 3: Fill in team conventions in the bottom section, then gate in CI
+agentsmd verify . --strict
 ```
 
 ## Why verification is the point
